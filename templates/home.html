@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+    <h2>Note Manager</h2>
+    {% for i in list %}
+        title : {{ i.title }}
+        <br>
+        date  : {{ i.Date }}
+        <br>
+        content : {{ i.content }}
+        <br>
+        <form action="delete/{{i.id}}" method="post">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+        <br><br><br>
+    {% endfor %}
+
+    <form action = "" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit" >Submit</button>
+    </form>
+
+
+</body>
+</html>
