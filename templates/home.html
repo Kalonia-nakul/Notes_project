@@ -3,28 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <title>Home</title>
+    <style>
+        body {
+            background-color: lightpink;
+        }
+        h1 {
+            text-align: center;
+        }
+        .tab{
+            border : 2px solid black;
+            padding : 2% ;
+            width : 30% ;
+            border-radius : 25% ; 
+            background-color: white;  
+        }
+        #outdoor{
+            display : flex ;
+            justify-content : space-around ;
+            flex-wrap : wrap ;
+            margin-bottom: 5%;
+        }
+        #input{
+            text-align : center ;
+            border-radius : 25% ;
+            background-color: white;
+            width : 30% ;
+            padding : 2% ;
+        }
+        #id_title {
+            margin-bottom : 2% ;
+        }
+        #id_content{
+            margin-bottom : 2% ;
+        }
+        #submit{
+            background-color: rgba(50, 234, 50, 0.788);
+            border-radius : 20% ;
+            color : rgb(25, 24, 24) ;
+            padding : 1% ;
+            width: 15%;
+            border: 1px solid black;
+            font-weight: bold;
+        }
+        #delete{
+            background-color: rgba(255, 0, 0, 0.788);
+            border-radius : 20% ;
+            color : rgb(25, 24, 24) ;
+            padding : 1% ;
+            width: 15%;
+            border: 1px solid black;
+            margin-top: 2% ;
+            font-weight: bold;
+        }
+
+    </style>
 </head>
 <body>
-    <h2>Note Manager</h2>
-    {% for i in list %}
-        title : {{ i.title }}
-        <br>
-        date  : {{ i.Date }}
-        <br>
-        content : {{ i.content }}
-        <br>
-        <form action="delete/{{i.id}}" method="post">
-            {% csrf_token %}
-            <button type="submit">Delete</button>
-        </form>
-        <br><br><br>
-    {% endfor %}
+    <h1>Note Manager</h1>
+    <div id="outdoor">
+        {% for i in list %}
+        <div class="tab">
+            title : {{ i.title }}
+            <br>
+            date  : {{ i.Date }}
+            <br>
+            content : {{ i.content }}
+            <br>
+            <form action="delete/{{i.id}}" method="post">
+                {% csrf_token %}
+                <button type="submit" id="delete">Delete</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
 
-    <form action = "" method="post">
-        {% csrf_token %}
-        {{ form }}
-        <button type="submit" >Submit</button>
-    </form>
+    <div id="input">
+        <h2>ADD NOTES :</h2>
+        <form action = "" method="post">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit" id="submit" >Submit</button>
+        </form>
+    </div>
 
 
 </body>
